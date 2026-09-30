@@ -1,0 +1,42 @@
+{
+  "owner": "shriramkv",
+  "projects": [
+    {"id": "mcp", "title": "Model Context Protocol (MCP)", "blurb": "Build, test, grade, secure and enforce MCP servers and clients."},
+    {"id": "agentsmd", "title": "AGENTS.md", "blurb": "Create, validate, measure, resolve, propagate and review AGENTS.md instructions across a codebase."},
+    {"id": "goose", "title": "goose", "blurb": "Lint, graph, render and audit goose recipes, and make sense of goose sessions."},
+    {"id": "agentgateway", "title": "agentgateway", "blurb": "Catch insecure agentgateway configurations and security regressions between config versions."}
+  ],
+  "stages": ["Build", "Validate", "Test", "Secure", "Review", "Enforce", "Observe"],
+  "tools": [
+    {"name": "mcp-scorecard", "project": "mcp", "stage": "Validate", "summary": "Front door of the MCP suite: grades a server A-F across protocol, hygiene, docs, safety and latency, and points to the matching deep-dive tool."},
+    {"name": "create-mcp-server", "project": "mcp", "stage": "Build", "summary": "Scaffolds a lean, best-practice stdio MCP server that scores grade A on context budget by construction."},
+    {"name": "mcp-mock-server", "project": "mcp", "stage": "Build", "summary": "Zero-dependency configurable mock MCP server over stdio for testing MCP clients."},
+    {"name": "mcp-tool-catalog", "project": "mcp", "stage": "Build", "summary": "Generates Markdown/HTML documentation of an MCP server's tools."},
+    {"name": "mcp-beyond-tools", "project": "mcp", "stage": "Build", "summary": "Explores MCP capabilities beyond tools."},
+    {"name": "mcp-conformance-kit", "project": "mcp", "stage": "Validate", "summary": "Spec-conformance test suite for live MCP servers."},
+    {"name": "mcp-context-budget", "project": "mcp", "stage": "Validate", "summary": "Measures and grades the context-token cost of a server's tool surface."},
+    {"name": "mcp-prompts-resources", "project": "mcp", "stage": "Validate", "summary": "Validates and grades the prompts and resources primitives of an MCP server."},
+    {"name": "mcp-fuzz", "project": "mcp", "stage": "Test", "summary": "Throws malformed and adversarial JSON-RPC at a server and grades its robustness."},
+    {"name": "mcp-load-lab", "project": "mcp", "stage": "Test", "summary": "Load and latency harness with percentiles, throughput and CI-gated thresholds."},
+    {"name": "mcp-server-audit", "project": "mcp", "stage": "Secure", "summary": "Static security audit for MCP servers: tool poisoning, schema laxity, misleading annotations."},
+    {"name": "mcp-client-config-audit", "project": "mcp", "stage": "Secure", "summary": "Audits MCP client configs (Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, goose) for risky server wiring."},
+    {"name": "mcp-surface-diff", "project": "mcp", "stage": "Review", "summary": "Snapshots and diffs a server's tool surface to catch breaking changes and rug pulls."},
+    {"name": "mcp-replay", "project": "mcp", "stage": "Review", "summary": "Records live sessions and replays them against a new build to catch behavioural drift."},
+    {"name": "mcp-guardrail-gateway", "project": "mcp", "stage": "Enforce", "summary": "Policy-enforcing stdio proxy: allow/deny lists, rate limits, argument guards, redacted audit trail."},
+    {"name": "agentsmd-init", "project": "agentsmd", "stage": "Build", "summary": "Scaffolds an AGENTS.md from a repository scan."},
+    {"name": "agentsmd-lint", "project": "agentsmd", "stage": "Validate", "summary": "Validates a single AGENTS.md file."},
+    {"name": "agentsmd-coverage", "project": "agentsmd", "stage": "Validate", "summary": "Finds code directories and package boundaries with no governing AGENTS.md."},
+    {"name": "agentsmd-resolve", "project": "agentsmd", "stage": "Validate", "summary": "Computes the effective AGENTS.md an agent sees at any path, with provenance."},
+    {"name": "agentsmd-sync", "project": "agentsmd", "stage": "Enforce", "summary": "Propagates a canonical AGENTS.md into CLAUDE.md, Copilot, Cursor, Windsurf, Cline and Gemini instruction files."},
+    {"name": "agentsmd-review", "project": "agentsmd", "stage": "Review", "summary": "Rule-level semantic diff of two AGENTS.md versions for pull-request review."},
+    {"name": "agentsmd-mcp-bridge", "project": "agentsmd", "stage": "Build", "summary": "Bridges AGENTS.md and MCP."},
+    {"name": "goose-recipe-lint", "project": "goose", "stage": "Validate", "summary": "Validates the shape of a single goose recipe file."},
+    {"name": "goose-recipe-graph", "project": "goose", "stage": "Validate", "summary": "Maps and validates sub-recipe dependencies across a recipe library, with Mermaid and DOT output."},
+    {"name": "goose-recipe-render", "project": "goose", "stage": "Test", "summary": "Renders a recipe to its concrete artifact for golden-file snapshot testing."},
+    {"name": "goose-extension-audit", "project": "goose", "stage": "Secure", "summary": "Audits the extensions block of goose recipes for risky commands, code and secrets."},
+    {"name": "goose-session-report", "project": "goose", "stage": "Observe", "summary": "Summarises goose session JSONL logs."},
+    {"name": "goose-industrial-ops", "project": "goose", "stage": "Build", "summary": "goose applied to industrial operations."},
+    {"name": "agentgateway-lint", "project": "agentgateway", "stage": "Secure", "summary": "Static linter for agentgateway configs: structure plus security and hygiene rules."},
+    {"name": "agentgateway-diff", "project": "agentgateway", "stage": "Review", "summary": "Detects security regressions between two agentgateway config versions."}
+  ]
+}
