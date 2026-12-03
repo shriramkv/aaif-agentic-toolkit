@@ -2,7 +2,6 @@
 
 **Open-source tooling for the Agentic AI Foundation (AAIF) projects: MCP, AGENTS.md, goose and agentgateway.**
 
-[![Catalog CI](https://github.com/shriramkv/aaif-agentic-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/shriramkv/aaif-agentic-toolkit/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 ![Dependencies: stdlib](https://img.shields.io/badge/dependencies-stdlib--first-brightgreen)
