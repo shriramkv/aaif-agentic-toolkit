@@ -7,7 +7,7 @@
 ![Dependencies: stdlib](https://img.shields.io/badge/dependencies-stdlib--first-brightgreen)
 
 <!-- COUNTS:START -->
-**30 open-source tools** across 4 AAIF projects: **15** Model Context Protocol · **7** AGENTS.md · **6** goose · **2** agentgateway
+**29 open-source tools** across 4 AAIF projects: **14** Model Context Protocol · **7** AGENTS.md · **6** goose · **2** agentgateway
 <!-- COUNTS:END -->
 
 This repository is the front door to a suite of small, focused tools I maintain as an AAIF Ambassador. Each tool lives in its own repository with its own tests and CI. This hub explains what each one does, where it fits in the life of an agentic system, and how the pieces work together.
@@ -20,7 +20,7 @@ Agentic systems need the same discipline as any other production software. The t
 
 ```mermaid
 flowchart LR
-    B[Build<br>create-mcp-server<br>agentsmd-init<br>mcp-mock-server] --> V[Validate<br>mcp-scorecard<br>mcp-conformance-kit<br>agentsmd-lint<br>goose-recipe-lint]
+    B[Build<br>create-mcp-server<br>agentsmd-init<br>mcp-mock-server] --> V[Validate<br>mcp-conformance-kit<br>agentsmd-lint<br>goose-recipe-lint]
     V --> T[Test<br>mcp-fuzz<br>mcp-load-lab<br>goose-recipe-render]
     T --> S[Secure<br>mcp-server-audit<br>mcp-client-config-audit<br>goose-extension-audit<br>agentgateway-lint]
     S --> R[Review<br>mcp-surface-diff<br>mcp-replay<br>agentsmd-review<br>agentgateway-diff]
@@ -35,7 +35,7 @@ flowchart LR
 | Stage | Model Context Protocol | AGENTS.md | goose | agentgateway |
 |---|---|---|---|---|
 | **Build** | `create-mcp-server`<br>`mcp-beyond-tools`<br>`mcp-mock-server`<br>`mcp-tool-catalog` | `agentsmd-init`<br>`agentsmd-mcp-bridge` | `goose-industrial-ops` |   |
-| **Validate** | `mcp-conformance-kit`<br>`mcp-context-budget`<br>`mcp-prompts-resources`<br>`mcp-scorecard` | `agentsmd-coverage`<br>`agentsmd-lint`<br>`agentsmd-resolve` | `goose-recipe-graph`<br>`goose-recipe-lint` |   |
+| **Validate** | `mcp-conformance-kit`<br>`mcp-context-budget`<br>`mcp-prompts-resources` | `agentsmd-coverage`<br>`agentsmd-lint`<br>`agentsmd-resolve` | `goose-recipe-graph`<br>`goose-recipe-lint` |   |
 | **Test** | `mcp-fuzz`<br>`mcp-load-lab` |   | `goose-recipe-render` |   |
 | **Secure** | `mcp-client-config-audit`<br>`mcp-server-audit` |   | `goose-extension-audit` | `agentgateway-lint` |
 | **Review** | `mcp-replay`<br>`mcp-surface-diff` | `agentsmd-review` |   | `agentgateway-diff` |
@@ -47,7 +47,6 @@ flowchart LR
 
 | If you want to... | Start with |
 |---|---|
-| Get one overall grade for an MCP server | [`mcp-scorecard`](https://github.com/shriramkv/mcp-scorecard), then follow its pointers to the deep-dive tools |
 | Start a new MCP server the right way | [`create-mcp-server`](https://github.com/shriramkv/create-mcp-server) |
 | Check an MCP server is safe before you install it | [`mcp-server-audit`](https://github.com/shriramkv/mcp-server-audit) |
 | Check what your IDE or desktop client is actually wired to | [`mcp-client-config-audit`](https://github.com/shriramkv/mcp-client-config-audit) |
@@ -66,8 +65,8 @@ flowchart LR
 Every tool is a plain Python repository with no required dependencies. Clone the one you need and follow its README:
 
 ```bash
-git clone https://github.com/shriramkv/mcp-scorecard
-cd mcp-scorecard
+git clone https://github.com/shriramkv/mcp-conformance-kit
+cd mcp-conformance-kit
 # see README.md for the demo command and options
 ```
 
@@ -76,7 +75,7 @@ Each repository's README covers its options, CI gates and bundled samples.
 ## Full catalog
 
 <!-- CATALOG:START -->
-### Model Context Protocol (MCP) (15)
+### Model Context Protocol (MCP) (14)
 
 Build, test, grade, secure and enforce MCP servers and clients.
 
@@ -89,7 +88,6 @@ Build, test, grade, secure and enforce MCP servers and clients.
 | [`mcp-conformance-kit`](https://github.com/shriramkv/mcp-conformance-kit) | Validate | Spec-conformance test suite for live MCP servers. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-conformance-kit?label=) |
 | [`mcp-context-budget`](https://github.com/shriramkv/mcp-context-budget) | Validate | Measures and grades the context-token cost of a server's tool surface. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-context-budget?label=) |
 | [`mcp-prompts-resources`](https://github.com/shriramkv/mcp-prompts-resources) | Validate | Validates and grades the prompts and resources primitives of an MCP server. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-prompts-resources?label=) |
-| [`mcp-scorecard`](https://github.com/shriramkv/mcp-scorecard) | Validate | Front door of the MCP suite: grades a server A-F across protocol, hygiene, docs, safety and latency, and points to the matching deep-dive tool. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-scorecard?label=) |
 | [`mcp-fuzz`](https://github.com/shriramkv/mcp-fuzz) | Test | Throws malformed and adversarial JSON-RPC at a server and grades its robustness. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-fuzz?label=) |
 | [`mcp-load-lab`](https://github.com/shriramkv/mcp-load-lab) | Test | Load and latency harness with percentiles, throughput and CI-gated thresholds. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-load-lab?label=) |
 | [`mcp-client-config-audit`](https://github.com/shriramkv/mcp-client-config-audit) | Secure | Audits MCP client configs (Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, goose) for risky server wiring. | ![last commit](https://img.shields.io/github/last-commit/shriramkv/mcp-client-config-audit?label=) |
@@ -137,7 +135,7 @@ Catch insecure agentgateway configurations and security regressions between conf
 
 ## Using the suite in CI
 
-Because every tool returns a meaningful exit code, you can chain them as quality gates in a single workflow. A typical MCP server pipeline runs, in order: `mcp-scorecard` with a minimum grade, `mcp-server-audit` for security findings, `mcp-fuzz` failing on any crash, and `mcp-surface-diff` against a committed baseline snapshot so breaking changes never merge unnoticed.
+Because every tool returns a meaningful exit code, you can chain them as quality gates in a single workflow. A typical MCP server pipeline runs, in order: `mcp-conformance-kit` for spec conformance, `mcp-server-audit` for security findings, `mcp-fuzz` failing on any crash, and `mcp-surface-diff` against a committed baseline snapshot so breaking changes never merge unnoticed.
 
 See each tool's README for the exact flags.
 
